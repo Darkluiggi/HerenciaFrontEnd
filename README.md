@@ -1,16 +1,50 @@
-# React + Vite
+# Herencia Joyería
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing “próximamente” (React + Vite). Incluye `Dockerfile` y `nginx` para despliegue.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Build local
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run build
+```
 
-## Expanding the ESLint configuration
+## Docker
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+docker compose up -d --build
+```
+
+Abre `http://localhost:8080`.
+
+## Subir a GitHub (primera vez)
+
+1. En [github.com/new](https://github.com/new) crea un repositorio **vacío** (sin README ni `.gitignore`; ya están en el proyecto).
+2. En esta carpeta:
+
+```bash
+git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
+git push -u origin main
+```
+
+(Si usas SSH: `git@github.com:TU_USUARIO/TU_REPO.git`.)
+
+## Clonar en el servidor
+
+```bash
+git clone https://github.com/TU_USUARIO/TU_REPO.git
+cd TU_REPO
+docker compose up -d --build
+```
+
+Actualizar después de un `git pull`:
+
+```bash
+docker compose up -d --build
+```
